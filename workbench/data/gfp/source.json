@@ -1,0 +1,10 @@
+{
+  "citation": "Sarkisyan et al., Local fitness landscape of the green fluorescent protein, Nature 533, 397\u2013401 (2016).",
+  "paper": "https://doi.org/10.1038/nature17995",
+  "dataset": "https://doi.org/10.6084/m9.figshare.3102154.v1",
+  "source_file": "https://ndownloader.figshare.com/files/4820647",
+  "source_md5": "bfff10393b2bedd687738885de79d76d",
+  "uncompressed_sha256": "5581230b9888f9960708a4769ce1c9b4453561f0b5f0374525445b4a984d54d5",
+  "numbering": "Original aaMutations strings use zero-based residue positions and a leading S for a substitution.",
+  "label": "medianBrightness, median measured log-brightness across barcodes sharing an amino-acid genotype."
+}

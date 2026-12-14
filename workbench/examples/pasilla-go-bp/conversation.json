@@ -1,0 +1,121 @@
+{
+  "mode": "sandbox-mock",
+  "scope": "b2f869d0942619ffa6b1368ccb77ab08ec0e1f5f37a63f57066d6952222ae040",
+  "session": "ses_0cc6683a9c244638afeed374f7bf9bf0",
+  "question": "用 GSE18508 的差异表达结果做 GO 富集分析，上调和下调基因分别涉及哪些生物过程？",
+  "plan_id": "msg_b45d92b270f648508c11e4f81daa1217",
+  "report_id": "msg_0ef58de5dc6b42b08bb4d3ca5bba23f5",
+  "stage": "complete",
+  "plan": {
+    "tool": "go_bp_enrichment",
+    "dataset": "GSE18508",
+    "direction": "both"
+  },
+  "result": {
+    "tool": "go_bp_enrichment",
+    "dataset": "GSE18508",
+    "contrast": "pasilla knockdown / untreated",
+    "de_fdr": 0.05,
+    "go_fdr": 0.05,
+    "release": "2025-07-22",
+    "de_sha256": "1507b67e68569653cd73dafd3a41ea9c37ff5cd6d1e9cc075999d92679e47ccd",
+    "annotation_sha256": "9cd4be6d200a60905139d1efb1003be10a1f39a81732d154d31bbdff3225573c",
+    "background_eligible": 8382,
+    "background_mapped": 6163,
+    "term_size": [
+      10,
+      500
+    ],
+    "groups": {
+      "up": {
+        "selected": 510,
+        "mapped": 382,
+        "tested": 2237,
+        "significant": 78,
+        "examples": [
+          {
+            "go_id": "GO:0019991",
+            "term": "septate junction assembly",
+            "hits": 14,
+            "term_background": 30,
+            "expected": 1.859484017523933,
+            "fold": 7.528970331588133,
+            "q": 1.2787629399513415e-06
+          },
+          {
+            "go_id": "GO:0019319",
+            "term": "hexose biosynthetic process",
+            "hits": 10,
+            "term_background": 21,
+            "expected": 1.3016388122667533,
+            "fold": 7.682622787334829,
+            "q": 2.646255297098204e-05
+          },
+          {
+            "go_id": "GO:0007155",
+            "term": "cell adhesion",
+            "hits": 18,
+            "term_background": 104,
+            "expected": 6.446211260749635,
+            "fold": 2.79233789770439,
+            "q": 0.0022805665949173783
+          },
+          {
+            "go_id": "GO:0009888",
+            "term": "tissue development",
+            "hits": 45,
+            "term_background": 424,
+            "expected": 26.28070744767159,
+            "fold": 1.7122826731206164,
+            "q": 0.007398094585578696
+          }
+        ]
+      },
+      "down": {
+        "selected": 603,
+        "mapped": 445,
+        "tested": 2237,
+        "significant": 20,
+        "examples": [
+          {
+            "go_id": "GO:0002376",
+            "term": "immune system process",
+            "hits": 44,
+            "term_background": 233,
+            "expected": 16.82378711666396,
+            "fold": 2.615344553214062,
+            "q": 3.932614715454387e-06
+          },
+          {
+            "go_id": "GO:0008284",
+            "term": "positive regulation of cell population proliferation",
+            "hits": 15,
+            "term_background": 70,
+            "expected": 5.054356644491319,
+            "fold": 2.967736757624398,
+            "q": 0.02272852770442829
+          },
+          {
+            "go_id": "GO:0006040",
+            "term": "amino sugar metabolic process",
+            "hits": 8,
+            "term_background": 25,
+            "expected": 1.805127373032614,
+            "fold": 4.431820224719101,
+            "q": 0.035019720755263946
+          },
+          {
+            "go_id": "GO:1901700",
+            "term": "response to oxygen-containing compound",
+            "hits": 28,
+            "term_background": 197,
+            "expected": 14.224403699496998,
+            "fold": 1.9684480693549307,
+            "q": 0.042065299341406945
+          }
+        ]
+      }
+    }
+  },
+  "answer": "以敲低 pasilla 相对对照组的差异基因为输入。8,382 个有调整 P 值的基因中，6,163 个具有 GO 生物过程注释，作为检验背景。\n上调组有 382/510 个基因纳入检验，2,237 个条目中有 78 个达到 GO FDR < 0.05。\n  隔膜连接组装（GO:0019991）：命中 14 个，期望 1.9 个，富集 7.53 倍，q=1.28e-06。\n  己糖生物合成（GO:0019319）：命中 10 个，期望 1.3 个，富集 7.68 倍，q=2.65e-05。\n  细胞黏附（GO:0007155）：命中 18 个，期望 6.4 个，富集 2.79 倍，q=0.00228。\n  组织发育（GO:0009888）：命中 45 个，期望 26.3 个，富集 1.71 倍，q=0.0074。\n下调组有 445/603 个基因纳入检验，2,237 个条目中有 20 个达到 GO FDR < 0.05。\n  免疫系统过程（GO:0002376）：命中 44 个，期望 16.8 个，富集 2.62 倍，q=3.93e-06。\n  细胞群体增殖的正调控（GO:0008284）：命中 15 个，期望 5.1 个，富集 2.97 倍，q=0.0227。\n  氨基糖代谢（GO:0006040）：命中 8 个，期望 1.8 个，富集 4.43 倍，q=0.035。\n  对含氧化合物的响应（GO:1901700）：命中 28 个，期望 14.2 个，富集 1.97 倍，q=0.0421。\n富集倍数表示该类注释在差异基因中的比例相对背景的倍数。相关条目可能共享基因。过程活性需要功能实验验证。"
+}

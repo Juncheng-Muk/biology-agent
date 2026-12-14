@@ -1,0 +1,124 @@
+{
+  "tool": "rnaseq_de",
+  "tool_version": "1.0",
+  "dataset": "GSE18508",
+  "source_commit": "3c91e8df8add3549129e46b7a7a078fda4e2755a",
+  "input_sha256": {
+    "pasilla_gene_counts.tsv": "ea0dafbfcc600559644cfe7dd5cc8de809d631eb64ba3089aaa25c2fa0954dad",
+    "pasilla_sample_annotation.csv": "1844f871ca5d750f41685c73b87bd7dda291ec0d52304c1afb46a17ae88db745"
+  },
+  "n_input": 14599,
+  "n_fitted": 9921,
+  "n_pvalue": 9921,
+  "n_adjusted": 8382,
+  "up": 510,
+  "down": 603,
+  "significant": 1113,
+  "alpha": 0.05,
+  "design": "~ layout + condition",
+  "contrast": "treated / untreated",
+  "prefilter": "sum of counts across all 7 samples >= 10",
+  "test": "negative binomial GLM; two-sided Wald test; Cook filtering; independent filtering; Benjamini-Hochberg; unshrunk log2FC",
+  "groups": {
+    "untreated": 4,
+    "treated": 3
+  },
+  "status_counts": {
+    "tested": 8382,
+    "low_count": 4678,
+    "independent_filter": 1539
+  },
+  "up_examples": [
+    {
+      "gene_id": "FBgn0025111",
+      "status": "tested",
+      "log2FoldChange": 2.8521083485075733,
+      "lfcSE": 0.1045719344456942,
+      "pvalue": 8.600758294157162e-164,
+      "padj": 1.8022889005406333e-160
+    },
+    {
+      "gene_id": "FBgn0000071",
+      "status": "tested",
+      "log2FoldChange": 2.621408610222993,
+      "lfcSE": 0.15576880274410204,
+      "pvalue": 1.5000659808638666e-63,
+      "padj": 1.397061450177881e-60
+    },
+    {
+      "gene_id": "FBgn0035189",
+      "status": "tested",
+      "log2FoldChange": 2.890431801246526,
+      "lfcSE": 0.2127076414496521,
+      "pvalue": 4.669626436702406e-42,
+      "padj": 3.010831445572274e-39
+    },
+    {
+      "gene_id": "FBgn0001226",
+      "status": "tested",
+      "log2FoldChange": 1.6657969318431725,
+      "lfcSE": 0.1318077293897342,
+      "pvalue": 1.3019060805816792e-36,
+      "padj": 6.062542648575353e-34
+    },
+    {
+      "gene_id": "FBgn0051092",
+      "status": "tested",
+      "log2FoldChange": 2.3165514885674616,
+      "lfcSE": 0.18381166186485806,
+      "pvalue": 2.0364087155662338e-36,
+      "padj": 8.983777817829563e-34
+    }
+  ],
+  "down_examples": [
+    {
+      "gene_id": "FBgn0003360",
+      "status": "tested",
+      "log2FoldChange": -3.126595285857048,
+      "lfcSE": 0.110207868408642,
+      "pvalue": 4.745750030289016e-177,
+      "padj": 3.977887675388253e-173
+    },
+    {
+      "gene_id": "FBgn0039155",
+      "status": "tested",
+      "log2FoldChange": -4.619905538020995,
+      "lfcSE": 0.16602474118193786,
+      "pvalue": 2.0674447439891464e-170,
+      "padj": 8.664660922058513e-167
+    },
+    {
+      "gene_id": "FBgn0026562",
+      "status": "tested",
+      "log2FoldChange": -2.4777642360173022,
+      "lfcSE": 0.089259808175152,
+      "pvalue": 1.3563740585200312e-169,
+      "padj": 3.789709119504967e-166
+    },
+    {
+      "gene_id": "FBgn0029167",
+      "status": "tested",
+      "log2FoldChange": -2.1970329831259403,
+      "lfcSE": 0.09737449367230729,
+      "pvalue": 1.0074511226370849e-112,
+      "padj": 1.6888910619888092e-109
+    },
+    {
+      "gene_id": "FBgn0035085",
+      "status": "tested",
+      "log2FoldChange": -2.5831737936867687,
+      "lfcSE": 0.12827782237827198,
+      "pvalue": 3.47523121568637e-90,
+      "padj": 4.854898008313858e-87
+    }
+  ],
+  "versions": {
+    "pydeseq2": "0.5.4",
+    "pandas": "2.3.3",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "anndata": "0.11.4",
+    "matplotlib": "3.11.2"
+  },
+  "python": "3.12.16"
+}

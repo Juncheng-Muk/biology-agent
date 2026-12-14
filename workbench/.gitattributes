@@ -1,0 +1,5 @@
+*.tsv -text
+*.csv -text
+*.gz binary
+*.mp4 binary
+*.command text eol=lf

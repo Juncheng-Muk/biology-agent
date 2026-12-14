@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BioAgent 工作台 · 生命科学研究助手</title>
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="upload.js"></script>
+  <script defer src="databases.js"></script>
+  <script defer src="feedback.js"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <a href="#home" class="brand"><img src="logo.svg" width="38" height="38" alt="">BioAgent</a>
+    <nav aria-label="主导航"><a href="#home">工作台</a><a href="#tools">工具库</a><a href="#databases">外部数据库</a><a href="#history">分析记录</a><a href="#feedback">问题反馈</a></nav>
+    <div class="side"><button data-guide><span data-icon="help"></span>使用指南</button><span id="mode">本地模式</span></div>
+  </div></header>
+  <main class="wrap">
+    <div id="offline" hidden>当前为网页预览。要运行本地分析，请双击项目内的「启动BioAgent.command」，然后<a href="http://127.0.0.1:8765/">进入本地工作台 →</a></div>
+    <section id="home">
+      <div class="hero">
+        <img class="helix" src="helix.png" alt="">
+        <div class="intro">
+          <h1>今天想研究什么？<span class="spark" data-icon="spark"></span></h1>
+          <p>用中文描述你的研究问题，BioAgent 会为你匹配分析工具。</p>
+          <form id="composer">
+            <div id="source" hidden><button type="button" id="sourceEdit" title="查看数据并编辑分组"><span data-icon="file"></span><span id="sourceName"></span><span id="sourceRoles"></span></button><button type="button" id="detach" aria-label="移除数据" title="移除数据"><span data-icon="close"></span></button></div>
+            <textarea id="question" maxlength="1500" rows="2" aria-label="研究问题" placeholder="例如，比较两张脑组织切片中 MOBP 的空间表达…" required></textarea>
+            <div class="actions">
+              <div class="entry"><button type="button" id="uploadBtn" aria-haspopup="dialog"><span data-icon="upload"></span>上传数据</button>
+              <button type="button" id="examples" aria-haspopup="dialog"><span data-icon="bulb"></span>示例问题<span data-icon="down"></span></button></div>
+              <button class="primary" id="start" type="submit">开始分析<span data-icon="arrow"></span></button>
+            </div>
+            <label id="cloudOption" hidden><input type="checkbox" id="cloudCheck"> 本次使用 DuMate · 仅公开问题，消耗部署者额度</label>
+          </form>
+        </div>
+      </div>
+      <div class="section-title"><h2>探索分析模块</h2><a href="#tools">查看全部工具<span data-icon="arrow"></span></a></div>
+      <div class="modules" id="topics"></div>
+      <div class="section-title"><h2>试试这些问题</h2><button id="shuffle"><span data-icon="refresh"></span>换一组</button></div>
+      <div id="suggestions" class="list"></div>
+    </section>
+    <section id="tools" hidden>
+      <div class="page-title"><h1>工具库</h1><label class="search"><span data-icon="search"></span><input type="search" id="search" placeholder="搜索工具、数据集或基因" aria-label="搜索工具"></label></div>
+      <nav id="modules" aria-label="分析模块"></nav>
+      <div class="filters" id="filters" aria-label="研究方向"></div>
+      <div id="matches" aria-live="polite"></div>
+    </section>
+    <section id="databases" aria-labelledby="dbTitle" hidden>
+      <div class="page-title"><h1 id="dbTitle">外部数据库</h1><span class="db-note" id="dbMode"></span></div>
+      <form id="dbForm" role="search" aria-label="数据库快速查询" autocomplete="off">
+        <div class="db-bar">
+          <label><select id="dbSource" aria-label="查询数据库"></select><span data-icon="down"></span></label>
+          <label id="dbTaxLabel"><select id="dbTax" aria-label="限定物种"><option value="9606">人类</option><option value="10090">小鼠</option><option value="">全部物种</option></select><span data-icon="down"></span></label>
+          <input id="dbQuery" type="search" maxlength="300" required aria-label="查询关键词或编号" aria-describedby="dbPrivacy" spellcheck="false">
+          <button class="primary" type="submit"><span data-icon="search"></span><span id="dbAction">查询</span></button>
+        </div>
+        <div class="db-hints"><div id="dbExamples"></div><span id="dbPrivacy">仅提交查询词和所选条件，不附带本地文件。</span></div>
+      </form>
+      <div id="dbResults" role="region" aria-label="查询结果" hidden></div>
+      <div class="filters" id="dbFilters" role="group" aria-label="数据库分类"></div>
+      <div id="dbCards" aria-live="polite"></div>
+    </section>
+    <section id="history" hidden>
+      <div class="page-title"><h1>分析记录</h1><button id="reload"><span data-icon="refresh"></span>刷新</button></div>
+      <div class="list" id="jobs" aria-live="polite"></div>
+    </section>
+    <section id="result" hidden></section>
+    <section id="feedback" aria-labelledby="feedbackTitle" hidden>
+      <div class="page-title"><h1 id="feedbackTitle">问题反馈</h1></div>
+      <div class="feedback-grid">
+        <form id="feedbackForm" class="paper" method="dialog">
+          <fieldset id="feedbackFields" disabled>
+            <legend>反馈类型</legend>
+            <div id="feedbackKinds"></div>
+            <label for="feedbackArea">相关模块</label>
+            <select id="feedbackArea" name="area" required></select>
+            <label for="feedbackMessage">问题描述</label>
+            <div class="message-box">
+              <textarea id="feedbackMessage" name="message" rows="5" maxlength="600" required aria-describedby="feedbackPrivacy" placeholder="你做了什么操作？预期看到什么，实际发生了什么？"></textarea>
+              <span id="feedbackCount">0 / 600</span>
+            </div>
+            <label for="feedbackContact">回复邮箱 <small>选填</small></label>
+            <input id="feedbackContact" name="contact" type="email" maxlength="254" autocomplete="email" placeholder="方便我们跟进问题">
+          </fieldset>
+          <p id="feedbackStatus" role="status" aria-live="polite">正在读取收件信息…</p>
+          <div class="actions">
+            <button type="button" id="copyFeedback" disabled><span data-icon="copy"></span>复制内容</button>
+            <button type="submit" id="sendFeedback" class="primary" disabled><span data-icon="send"></span><span id="feedbackAction">打开邮件应用</span></button>
+          </div>
+          <textarea id="feedbackFallback" aria-label="可复制的邮件内容" rows="6" readonly hidden></textarea>
+        </form>
+        <aside class="feedback-aside">
+          <div class="mail-card">
+            <svg viewBox="0 0 180 140" aria-hidden="true" class="mail-art">
+              <defs>
+                <linearGradient id="cover" x2=".85" y2="1"><stop stop-color="#c9c4ff"/><stop offset="1" stop-color="#7960ed"/></linearGradient>
+                <linearGradient id="fold" x2=".25" y2="1"><stop stop-color="#c3baff"/><stop offset="1" stop-color="#937bff"/></linearGradient>
+              </defs>
+              <ellipse cx="90" cy="124" rx="55" ry="6" fill="#7461df" opacity=".12"/>
+              <g transform="rotate(-9 90 75)">
+                <path d="M37 56 84 22Q90 18 96 22L143 56v51q0 9-9 9H46q-9 0-9-9z" fill="#7054d9"/>
+                <rect x="50" y="30" width="80" height="73" rx="8" fill="#fff"/>
+                <path d="M64 46h25M64 58h52M64 70h39" stroke="#c4bbfa" stroke-width="5" stroke-linecap="round"/>
+                <path d="M37 55 90 87 143 55v52q0 9-9 9H46q-9 0-9-9Z" fill="url(#cover)"/>
+                <path d="m39 112 45-33q6-4 12 0l45 33q-2 4-8 4H47q-6 0-8-4" fill="url(#fold)"/>
+              </g>
+              <path d="M145 12q1 11 12 12-11 1-12 12-1-11-12-12 11-1 12-12M25 49q1 7 8 8-7 1-8 8-1-7-8-8 7-1 8-8" fill="#8568ea"/>
+            </svg>
+            <h2>反馈收件箱</h2>
+            <button type="button" id="copyRecipient" title="复制收件地址" disabled><span id="feedbackRecipient"></span><span data-icon="copy"></span></button>
+          </div>
+          <div class="feedback-notes">
+            <h3>发送前请注意</h3>
+            <p id="feedbackPrivacy">表单不会自动附加数据文件、分析结果或历史记录。请勿填写样本身份信息、密码或密钥。</p>
+            <p id="mailHint">邮件应用会显示你的发件地址。若没有自动打开，可复制内容和收件地址，使用常用邮箱发送。</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>BioAgent · 生命科学研究助手</span><span>分析任务与研究数据保存在本机</span></footer>
+  <dialog aria-labelledby="modalTitle"><button id="close" aria-label="关闭"><span data-icon="close"></span></button><div id="modal"></div></dialog>
+  <div id="toast" hidden role="alert"></div>
+</body>
+</html>

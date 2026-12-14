@@ -1,0 +1,10 @@
+.bioagent/
+.env*
+.venv*/
+*.key
+*.pem
+**/__pycache__/
+*.py[cod]
+.DS_Store
+uploads/
+results/

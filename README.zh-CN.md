@@ -1,5 +1,9 @@
 # Biology Agent
 
+> **[BioAgent 网页工作台与部署说明](workbench/README.md)** · [观看 84 秒中文演示](workbench/media/BioAgent-demo.mp4)
+>
+> 在自己的电脑上运行，试用样本质控、公开数据库检索和报告下载。默认分析不消耗模型额度，可选的 DuMate 云端调用使用部署者自己的账号。下方的 Codex 技能可单独使用。
+
 **面向生物信息学与组学、重视研究设计的科研协调技能。**
 
 [English](README.md) · [架构说明](docs/architecture.md) · [体验示例](examples/README.md) · [验证记录](docs/validation.md)

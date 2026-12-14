@@ -1,0 +1,122 @@
+{
+  "singlecell": {
+    "id": "PBMC3k",
+    "species": "Homo sapiens",
+    "assembly": "hg19",
+    "source": "https://www.10xgenomics.com/datasets/3-k-pbm-cs-from-a-healthy-donor-1-standard-1-0-0",
+    "donors": 1,
+    "matrix_type": "raw_umi",
+    "min_genes": 200,
+    "max_genes": 2500,
+    "max_mt_pct": 5.0,
+    "clusters": 8,
+    "mito_prefix": "MT-",
+    "sha256": {
+      "matrix": "6348ccae563e6645703ae36dfffd5a75b5e6990769ea20d285fb28513ff5429c",
+      "features": "c7f347b48c1a637d2deac425976594b2a1b2666b09641271692e8fd0400814a3",
+      "barcodes": "4fd2d2dbf678942126ec061a7b39e4aeb89bcaad75f5c2b3957edad97a178096"
+    },
+    "matrix": "matrix.mtx.gz",
+    "features": "genes.tsv.gz",
+    "barcodes": "barcodes.tsv.gz",
+    "markers": [
+      "CD3D",
+      "CD3E",
+      "TRAC",
+      "MS4A1",
+      "CD79A",
+      "CD74",
+      "NKG7",
+      "GNLY",
+      "KLRD1",
+      "LYZ",
+      "LST1",
+      "S100A8",
+      "FCGR3A",
+      "FCER1A",
+      "CST3",
+      "PPBP",
+      "PF4"
+    ]
+  },
+  "atac": {
+    "id": "ENCFF972TMS",
+    "species": "Homo sapiens",
+    "assembly": "GRCh38",
+    "biosample": "GM12878",
+    "peaks": "ENCFF972TMS.bed.gz",
+    "source": "https://www.encodeproject.org/files/ENCFF972TMS/",
+    "experiment": "ENCSR637XSC",
+    "output_type": "replicated peaks",
+    "biological_replicates": [
+      1,
+      2,
+      3
+    ],
+    "sha256": {
+      "peaks": "4165d7fc94110c9b7dee9c6aba5966fb7e10170fae287fc05d95c5d569dd4326"
+    }
+  },
+  "chip": {
+    "id": "ENCFF797SDL",
+    "species": "Homo sapiens",
+    "assembly": "GRCh38",
+    "biosample": "GM12878",
+    "peaks": "ENCFF797SDL.bed.gz",
+    "source": "https://www.encodeproject.org/files/ENCFF797SDL/",
+    "experiment": "ENCSR000AKB",
+    "output_type": "IDR thresholded peaks",
+    "biological_replicates": [
+      1,
+      2
+    ],
+    "sha256": {
+      "peaks": "7595bf8576d1f5ff1c73c8b56c5620c0130f283c7ef4d57f8c3fe3e461c9d3f7"
+    },
+    "target": "CTCF"
+  },
+  "spatial": {
+    "id": "DLPFC-151673",
+    "species": "Homo sapiens",
+    "assembly": "GRCh38",
+    "biosample": "dorsolateral prefrontal cortex",
+    "platform": "visium_classic",
+    "matrix_type": "raw_umi",
+    "matrix_h5": "../spatial/151673_filtered_feature_bc_matrix.h5",
+    "positions": "../spatial/151673_tissue_positions_list.csv",
+    "sha256": {
+      "matrix_h5": "216e8010e1c313925afa0f174207da7c8947497c960e81b07edbd16176460413",
+      "positions": "c1ce0eafc855982bb2a9773f147ce6c5aef68dfd06600caa8a7e7a0e6f7cc5e8",
+      "layers": "80f73d58beb9b4be7c866bb2f08b1d21954e62773e238cb351f682885cf1d349"
+    },
+    "source": "https://research.libd.org/spatialLIBD/",
+    "matrix_source": "https://spatial-dlpfc.s3.us-east-2.amazonaws.com/h5/151673_filtered_feature_bc_matrix.h5",
+    "positions_source": "https://raw.githubusercontent.com/LieberInstitute/HumanPilot/master/10X/151673/tissue_positions_list.txt",
+    "serial_pair": "HumanPilot-151673-151674",
+    "layers": "../spatial/151673_layers.tsv",
+    "layers_source": "https://raw.githubusercontent.com/LieberInstitute/HumanPilot/master/10X/barcode_level_layer_map.tsv",
+    "additional_sections": [
+      {
+        "id": "DLPFC-151674",
+        "species": "Homo sapiens",
+        "assembly": "GRCh38",
+        "biosample": "dorsolateral prefrontal cortex",
+        "platform": "visium_classic",
+        "matrix_type": "raw_umi",
+        "matrix_h5": "../spatial/151674_filtered_feature_bc_matrix.h5",
+        "positions": "../spatial/151674_tissue_positions_list.csv",
+        "sha256": {
+          "matrix_h5": "0ecbabdb0ea98893f41bf7b557d8de50f1e9833eb2e55b69740b85b985c01880",
+          "positions": "bc8738299011382ad81a35d81c5bcb1546b17b5c10a5a6411baf9bc1f58acca7",
+          "layers": "58fd684e2e02b72efc3a5e78e22fe1a4acd8a0660866981d716c33cf9d008f92"
+        },
+        "source": "https://research.libd.org/spatialLIBD/",
+        "matrix_source": "https://spatial-dlpfc.s3.us-east-2.amazonaws.com/h5/151674_filtered_feature_bc_matrix.h5",
+        "positions_source": "https://raw.githubusercontent.com/LieberInstitute/HumanPilot/master/10X/151674/tissue_positions_list.txt",
+        "serial_pair": "HumanPilot-151673-151674",
+        "layers": "../spatial/151674_layers.tsv",
+        "layers_source": "https://raw.githubusercontent.com/LieberInstitute/HumanPilot/master/10X/barcode_level_layer_map.tsv"
+      }
+    ]
+  }
+}

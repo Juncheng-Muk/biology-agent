@@ -1,0 +1,63 @@
+{
+  "dataset_id": "human_ca1_ca2_dnsa",
+  "schema_version": 1,
+  "screen_definition": {
+    "target": "CA2",
+    "comparator": "CA1",
+    "question": "在人源 CA1、CA2 及两种有已知活性的配体中，核查眼部碳酸酐酶抑制这一机制的先例，分别比较 CA2 亲和力和相对 CA1 的选择性。",
+    "measure": "Ki",
+    "unit": "nM",
+    "affinity_order": "CA2 Ki 由小到大",
+    "selectivity": "同一配体的 Ki(CA1) / Ki(CA2)，由大到小",
+    "scope": "靶点与同工酶对照为预先指定。数据只支持体外结合和已知靶点回顾；本表没有全基因组筛选、人体暴露、疗效或安全性结局。"
+  },
+  "sources": {
+    "fda_table6": {
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2013/204251Orig1s000PharmR.pdf",
+      "locator": "NDA 204251, Pharmacology Review, Reference ID 3277438, section 4.1, Table 6, printed page 22",
+      "kind": "regulatory_review_of_sponsor_study",
+      "note": "表头与同页正文所列报告编号不完全一致，定位以 NDA、表号和页码为准。"
+    },
+    "dorzolamide_label": {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3cc1a5a5-64fb-4102-b74e-b7ed93576c24",
+      "locator": "Dorzolamide hydrochloride ophthalmic solution, section 12.1",
+      "kind": "drug_label",
+      "note": "说明书将人 CA II 列为多佐胺的抑制靶点，并说明睫状突碳酸酐酶抑制与房水分泌减少的关系。"
+    }
+  },
+  "targets": {
+    "CA2": {
+      "uniprot": "P00918",
+      "species": "Homo sapiens",
+      "role": "预设主靶点",
+      "source": "https://www.uniprot.org/uniprotkb/P00918/entry",
+      "role_evidence": "dorzolamide_label"
+    },
+    "CA1": {
+      "uniprot": "P00915",
+      "species": "Homo sapiens",
+      "role": "预设同工酶对照",
+      "source": "https://www.uniprot.org/uniprotkb/P00915/entry",
+      "role_evidence": "fda_table6"
+    }
+  },
+  "assays": {
+    "fda_dnsa_37c": {
+      "source_id": "fda_table6",
+      "method": "DNSA 荧光探针竞争置换",
+      "temperature_c": 37,
+      "protein_source": "从人红细胞纯化的 CA I 和 CA II",
+      "reported_replicates": 3,
+      "endpoint": "Ki",
+      "unit": "nM",
+      "uncertainty": "录入表内 ± 后数值；表 6 未标注其为 SD 或 SEM。",
+      "caveat": "审评者指出布林佐胺 CA2 数值转引自较早报告 017:39310:0496。选择性比值仅作为点估计。同页列出的名义测试浓度上限为 100 nM，低于所列多佐胺 CA1 Ki 的 1240 nM；该条目未提供原始曲线。"
+    }
+  },
+  "measurements": [
+    {"target": "CA2", "ligand": "brinzolamide", "endpoint": "Ki", "unit": "nM", "value": 0.13, "reported_plus_minus": 0.03, "assay_id": "fda_dnsa_37c"},
+    {"target": "CA1", "ligand": "brinzolamide", "endpoint": "Ki", "unit": "nM", "value": 32.1, "reported_plus_minus": 0.99, "assay_id": "fda_dnsa_37c"},
+    {"target": "CA2", "ligand": "dorzolamide", "endpoint": "Ki", "unit": "nM", "value": 0.51, "reported_plus_minus": 0.09, "assay_id": "fda_dnsa_37c"},
+    {"target": "CA1", "ligand": "dorzolamide", "endpoint": "Ki", "unit": "nM", "value": 1240, "reported_plus_minus": 417, "assay_id": "fda_dnsa_37c"}
+  ]
+}

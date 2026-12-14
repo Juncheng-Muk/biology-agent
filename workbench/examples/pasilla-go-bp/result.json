@@ -1,0 +1,106 @@
+{
+  "tool": "go_bp_enrichment",
+  "dataset": "GSE18508",
+  "contrast": "pasilla knockdown / untreated",
+  "de_fdr": 0.05,
+  "go_fdr": 0.05,
+  "release": "2025-07-22",
+  "de_sha256": "1507b67e68569653cd73dafd3a41ea9c37ff5cd6d1e9cc075999d92679e47ccd",
+  "annotation_sha256": "9cd4be6d200a60905139d1efb1003be10a1f39a81732d154d31bbdff3225573c",
+  "background_eligible": 8382,
+  "background_mapped": 6163,
+  "term_size": [
+    10,
+    500
+  ],
+  "groups": {
+    "up": {
+      "selected": 510,
+      "mapped": 382,
+      "tested": 2237,
+      "significant": 78,
+      "examples": [
+        {
+          "go_id": "GO:0019991",
+          "term": "septate junction assembly",
+          "hits": 14,
+          "term_background": 30,
+          "expected": 1.859484017523933,
+          "fold": 7.528970331588133,
+          "q": 1.2787629399513415e-06
+        },
+        {
+          "go_id": "GO:0019319",
+          "term": "hexose biosynthetic process",
+          "hits": 10,
+          "term_background": 21,
+          "expected": 1.3016388122667533,
+          "fold": 7.682622787334829,
+          "q": 2.646255297098204e-05
+        },
+        {
+          "go_id": "GO:0007155",
+          "term": "cell adhesion",
+          "hits": 18,
+          "term_background": 104,
+          "expected": 6.446211260749635,
+          "fold": 2.79233789770439,
+          "q": 0.0022805665949173783
+        },
+        {
+          "go_id": "GO:0009888",
+          "term": "tissue development",
+          "hits": 45,
+          "term_background": 424,
+          "expected": 26.28070744767159,
+          "fold": 1.7122826731206164,
+          "q": 0.007398094585578696
+        }
+      ]
+    },
+    "down": {
+      "selected": 603,
+      "mapped": 445,
+      "tested": 2237,
+      "significant": 20,
+      "examples": [
+        {
+          "go_id": "GO:0002376",
+          "term": "immune system process",
+          "hits": 44,
+          "term_background": 233,
+          "expected": 16.82378711666396,
+          "fold": 2.615344553214062,
+          "q": 3.932614715454387e-06
+        },
+        {
+          "go_id": "GO:0008284",
+          "term": "positive regulation of cell population proliferation",
+          "hits": 15,
+          "term_background": 70,
+          "expected": 5.054356644491319,
+          "fold": 2.967736757624398,
+          "q": 0.02272852770442829
+        },
+        {
+          "go_id": "GO:0006040",
+          "term": "amino sugar metabolic process",
+          "hits": 8,
+          "term_background": 25,
+          "expected": 1.805127373032614,
+          "fold": 4.431820224719101,
+          "q": 0.035019720755263946
+        },
+        {
+          "go_id": "GO:1901700",
+          "term": "response to oxygen-containing compound",
+          "hits": 28,
+          "term_background": 197,
+          "expected": 14.224403699496998,
+          "fold": 1.9684480693549307,
+          "q": 0.042065299341406945
+        }
+      ]
+    }
+  }
+}

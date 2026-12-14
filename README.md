@@ -1,12 +1,16 @@
 # Biology Agent
 
+> **[BioAgent local workbench](workbench/README.md)** · [84-second demo in Chinese](workbench/media/BioAgent-demo.mp4)
+>
+> Run the browser app on your own host with Python. Try a sample matrix, search NCBI and UniProt, and export reports. Local analysis uses no model credits. Optional DuMate requests use the operator’s own account. The Codex skill below remains independent.
+
 **A study-design-aware research coordinator for bioinformatics and omics.**
 
 [中文介绍](README.zh-CN.md) · [Architecture](docs/architecture.md) · [Try the example](examples/README.md) · [Validation record](docs/validation.md)
 
 Biology Agent turns a biological question into a sequence of inspectable research tasks: establish the experimental design, check the inputs, choose an appropriate analysis, evaluate the evidence, and communicate what the results support.
 
-It is an **instruction-based Codex skill**. The repository contains the coordination protocol, domain guidance, a synthetic example, and a packaging validator. The host provides the model, tools, and optional subagents; the project does not ship a standalone orchestration service or a preconfigured sequencing pipeline.
+It is an **instruction-based Codex skill**. The repository contains the coordination protocol, domain guidance, a synthetic example, and a packaging validator. For the skill, the host provides the model, tools, and optional subagents. The separate workbench has its own local service and deployment instructions.
 
 ## The problem
 
